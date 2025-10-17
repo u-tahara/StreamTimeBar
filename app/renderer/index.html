@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamTimeBar パネル</title>
+    <link rel="stylesheet" href="./styles/panel.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="app-header">
+        <h1>StreamTimeBar</h1>
+        <p>OBS ブラウザソース用進捗バー</p>
+      </header>
+      <main class="layout">
+        <section class="form-section">
+          <form id="stateForm" class="form" autocomplete="off">
+            <div class="field">
+              <label for="titleInput">タイトル</label>
+              <input id="titleInput" type="text" placeholder="配信タイトル" />
+            </div>
+
+            <fieldset class="field mode-field">
+              <legend>時間モード</legend>
+              <label class="radio">
+                <input type="radio" name="mode" value="range" checked />
+                <span>開始＋終了時刻</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="mode" value="remain" />
+                <span>残り時間（分）</span>
+              </label>
+            </fieldset>
+
+            <div id="rangeInputs" class="field grouped">
+              <label for="startInput">開始時刻</label>
+              <input id="startInput" type="datetime-local" />
+              <label for="endInput">終了時刻</label>
+              <input id="endInput" type="datetime-local" />
+            </div>
+
+            <div id="remainInputs" class="field grouped hidden">
+              <label for="remainInput">残り時間（分）</label>
+              <input id="remainInput" type="number" min="1" step="1" />
+            </div>
+
+            <div class="field grouped">
+              <label for="extendInput">延長時間（分）</label>
+              <div class="extend-row">
+                <input id="extendInput" type="number" min="1" step="1" />
+                <button id="extendButton" type="button" class="secondary">延長実行</button>
+              </div>
+            </div>
+
+            <fieldset class="field toggles">
+              <legend>表示項目</legend>
+              <label><input type="checkbox" data-toggle="title" checked />タイトル</label>
+              <label><input type="checkbox" data-toggle="remain" checked />残り時間</label>
+              <label><input type="checkbox" data-toggle="endtime" checked />終了時刻</label>
+              <label><input type="checkbox" data-toggle="ticks" checked />進捗目盛り</label>
+            </fieldset>
+
+            <div class="field">
+              <label>マーカー画像</label>
+              <div id="dropZone" class="drop-zone">
+                <p>ここにドラッグ＆ドロップ、または下のボタンで選択</p>
+                <span id="markerName" class="marker-name">未選択</span>
+              </div>
+              <input id="fileInput" type="file" accept="image/*" hidden />
+              <button id="fileButton" type="button" class="secondary">ファイルを選択</button>
+            </div>
+
+            <div class="actions">
+              <button id="applyButton" type="submit" class="primary">適用</button>
+              <span id="status" class="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+        <section class="preview-section">
+          <h2>プレビュー</h2>
+          <div class="preview" id="previewRoot">
+            <div class="preview-bar">
+              <div class="preview-progress" id="previewProgress"></div>
+              <div class="preview-marker" id="previewMarker"></div>
+              <div class="preview-ticks" id="previewTicks"></div>
+            </div>
+            <div class="preview-info">
+              <div id="previewTitle" class="preview-title"></div>
+              <div class="preview-times">
+                <span id="previewRemain" class="preview-remain"></span>
+                <span id="previewEnd" class="preview-end"></span>
+              </div>
+            </div>
+          </div>
+          <p class="preview-note">OBS ブラウザソースには <code>http://localhost:3210/overlay</code> を指定してください。</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>

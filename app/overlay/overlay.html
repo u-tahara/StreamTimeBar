@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamTimeBar Overlay</title>
+    <link rel="stylesheet" href="./styles/overlay.css" />
+  </head>
+  <body>
+    <div id="overlay-root" class="overlay">
+      <div id="overtimeBadge" class="overtime-badge" aria-hidden="true">OVERTIME</div>
+      <div class="bar-area">
+        <div id="tickContainer" class="ticks"></div>
+        <div class="bar-shell">
+          <div id="progressFill" class="bar-progress"></div>
+          <div id="progressMask" class="bar-mask"></div>
+          <img id="markerImage" class="marker hidden" alt="marker" />
+        </div>
+      </div>
+      <div class="info">
+        <div id="titleText" class="title"></div>
+        <div class="time-row">
+          <span id="remainText" class="time remain"></span>
+          <span id="endText" class="time end"></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./overlay.ts"></script>
+  </body>
+</html>
