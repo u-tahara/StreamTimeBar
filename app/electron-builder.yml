@@ -1,0 +1,22 @@
+appId: com.example.streamtimebar
+productName: StreamTimeBar
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: dist/uploads
+    to: uploads
+    filter:
+      - '**/*'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
